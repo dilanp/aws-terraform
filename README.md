@@ -54,3 +54,9 @@ Next, you will be prompt for parameters. Please enter the following  credentials
 - Default output format: **json**
 - Configure AWS skills and the AWS MCP server for your AI coding agent(s)?: **n**
 
+After you are successfully logged in you may check your connectivity using the following command.
+```
+aws sts get-caller-identity
+```
+
+Now the environment is setup. You may continue with the exercises in the repository.
