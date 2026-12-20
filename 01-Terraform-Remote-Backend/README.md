@@ -6,7 +6,7 @@ Remote backends allow teams to securely share and lock Terraform state files, a 
 | File              | Purpose                                                                 |
 |-------------------|-------------------------------------------------------------------------|
 | `versions.tf`   | Specifies required Terraform version and AWS provider                  |
-| `variables.tf`  | Declares input variables like `bucket_name`, `dynamodb_table`, etc.    |
+| `variables.tf`  | Declares input variables like `bucket_name`, etc.    |
 | `s3bucket.tf`   | Creates the S3 bucket for remote backend            |
 | `outputs.tf`    | Exposes outputs such as the bucket name and table name                 |
 
@@ -23,7 +23,7 @@ terraform validate
 terraform plan
 
 # Apply the configuration
-terraform apply
+terraform apply -auto-approve
 
 # Check the name/id of the S3 bucket created
 aws s3 ls
@@ -34,11 +34,11 @@ Once the backend resources are created, use the following block in the main proj
 ```
 terraform {
   backend "s3" {
-    bucket         = "your-tfstate-bucket-name"
-    key            = "env-name/terraform.tfstate"
-    region         = "us-east-1"
-    dynamodb_table = "your-lock-table-name"
-    encrypt        = true
+    bucket       = "tfstate-dev-us-east-1-537bj9"
+    key          = "dev/vpc/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 ```
