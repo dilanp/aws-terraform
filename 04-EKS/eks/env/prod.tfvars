@@ -7,7 +7,7 @@ business_division = "retail"
 # EKS Cluster 
 cluster_name = "eksdemo1"
 cluster_service_ipv4_cidr = "172.22.0.0/16"
-cluster_version = "1.37"
+cluster_version = "1.37" # Or supported latest K8s version for EKS: https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html
 
 # EKS Cluster Access Control
 cluster_endpoint_private_access = true

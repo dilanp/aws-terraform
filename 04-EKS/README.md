@@ -93,3 +93,33 @@ First login to your AWS Console -> EKS
 - Update history
 - Tags
 
+## Destroy infrastructure
+Once, you have explored everything related to the EKS cluster and the VPC infrastructure, you may wish to destroy your infrastructure to save costs.
+
+**You must first destroy the EKS cluster and then the VPC infrastructure. NOT the other way around!**
+
+```
+# Change Directroy to the EKS Terraform directory
+cd ..\eks\
+
+# Destroy EKS cluster
+terraform destroy -auto-approve
+
+# Clean up local Terraform cache
+rm .terraform  -r -fo
+rm .terraform.lock.hcl
+rm *.plan
+
+# Change Directroy to the VPC Terraform directory
+cd ..\vpc\
+
+# Destroy VPC resources
+terraform destroy -auto-approve
+
+# Clean up local Terraform cache
+rm .terraform  -r -fo
+rm .terraform.lock.hcl
+rm *.plan
+```
+
+Finally, double check in your AWS console to make sure all EKS and VPC related resources are removed.
